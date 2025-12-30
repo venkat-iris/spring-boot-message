@@ -1,6 +1,7 @@
 package com.springboot.message.services;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 
@@ -8,10 +9,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.AutoConfigureOrder;
 import org.springframework.stereotype.Service;
 
+import com.springboot.message.clients.JpaFeignClient;
 import com.springboot.message.constants.CustomerConstants;
 import com.springboot.message.dao.AccountsRepository;
 import com.springboot.message.dao.CustomerRepositiry;
 import com.springboot.message.dto.CustomerDTO;
+import com.springboot.message.dto.UniversityDTO;
 import com.springboot.message.entity.Accounts;
 import com.springboot.message.entity.Customer;
 import com.springboot.message.exceptions.CustomerAllReadyExistException;
@@ -25,6 +28,7 @@ public class CustomerService implements ICustomerService {
 
 	private AccountsRepository aRepo;
 	private CustomerRepositiry cRepo;
+	private JpaFeignClient client;
 	
 	
 	public void saveCustRecord(CustomerDTO dto) {
@@ -52,5 +56,11 @@ public class CustomerService implements ICustomerService {
 		accnt.setCreatedAt(LocalDate.now());
 		accnt.setCreatedBy("venkat");
 		return accnt;
+	}
+
+	@Override
+	public List<UniversityDTO> getAllCustomerList() {
+		//client.gatAllUniRecords();
+		return null;
 	}
 }

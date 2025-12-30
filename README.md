@@ -1,2 +1,3 @@
 # spring-boot-message
- Simple Microservice
+ this service is used for asyncronus communication with oher service using message brokers kafka/rabbitMQ
+ the communication is event based asyncronus

@@ -2,6 +2,12 @@ package com.springboot.message;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.cloud.openfeign.EnableFeignClients;
+//import org.springframework.kafka.annotation.EnableKafkaStreams;
+import org.springframework.kafka.annotation.EnableKafkaStreams;
+
+import com.springboot.message.dto.SirikiDTO;
 
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.info.Contact;
@@ -14,7 +20,9 @@ import io.swagger.v3.oas.annotations.info.License;
 
 
 //@EnableSwagger2
-@SpringBootApplication
+@SpringBootApplication 
+@EnableFeignClients
+@EnableConfigurationProperties(SirikiDTO.class)
 @OpenAPIDefinition(info = @Info(
 	title = "INDIANBANK",
 	description = "This bank will perform all savingbank operations to customers",
